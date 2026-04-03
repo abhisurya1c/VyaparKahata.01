@@ -88,14 +88,6 @@ func main() {
 }
 
 func runSeed(database *gorm.DB) {
-	fmt.Println("FRESH_WIPE_IN_PROGRESS_VER_2")
-	
-	// Delete data in correct order to avoid FK issues
-	database.Unscoped().Exec("DELETE FROM transactions")
-	database.Unscoped().Exec("DELETE FROM sales")
-	database.Unscoped().Exec("DELETE FROM products")
-	database.Unscoped().Exec("DELETE FROM users WHERE role = 'Staff'")
-
 	// 1. Create Admin (The only login remaining)
 	hashedAdmin, _ := bcrypt.GenerateFromPassword([]byte("admin123"), bcrypt.DefaultCost)
 	admin := models.User{
@@ -105,6 +97,6 @@ func runSeed(database *gorm.DB) {
 	}
 	database.Where("username = ?", "admin").FirstOrCreate(&admin)
 
-	fmt.Println("Fresh start: Database cleared. Admin user maintained.")
+	fmt.Println("Seed data ensured: Admin account ready.")
 	log.Println("Admin login: admin / admin123")
 }
