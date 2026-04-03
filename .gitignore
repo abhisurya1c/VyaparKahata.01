@@ -1,0 +1,27 @@
+# Binaries
+main
+main.exe
+bin/
+
+# Dependencies
+node_modules/
+vendor/
+
+# OS/Build
+dist/
+dist-ssr/
+.DS_Store
+*.local
+
+# Database
+postgres_data/
+
+# Environment
+.env
+.env*.local
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.log
