@@ -40,11 +40,13 @@ export default function Login() {
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div>
                             <label className="block text-sm font-semibold text-slate-700 mb-2">Username</label>
-                            <div className="relative">
-                                <User className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                            <div className="relative group">
+                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <User className="text-slate-400 group-focus-within:text-primary-500 transition-colors" size={18} />
+                                </div>
                                 <input
                                     type="text"
-                                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all outline-none"
+                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all outline-none"
                                     placeholder="Enter username"
                                     value={username}
                                     onChange={(e) => setUsername(e.target.value)}
@@ -55,11 +57,13 @@ export default function Login() {
 
                         <div>
                             <label className="block text-sm font-semibold text-slate-700 mb-2">Password</label>
-                            <div className="relative">
-                                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                            <div className="relative group">
+                                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <Lock className="text-slate-400 group-focus-within:text-primary-500 transition-colors" size={18} />
+                                </div>
                                 <input
                                     type="password"
-                                    className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all outline-none"
+                                    className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:bg-white transition-all outline-none"
                                     placeholder="Enter password"
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
@@ -85,7 +89,7 @@ export default function Login() {
                     <div className="mt-8 pt-6 border-t border-slate-100 flex justify-between gap-4">
                         <div className="bg-slate-50 p-2 px-3 rounded-lg flex-1 text-center">
                             <p className="text-[10px] uppercase font-bold text-slate-400">Admin</p>
-                            <p className="text-xs font-mono text-slate-600">admin / admin123</p>
+                            <p className="text-xs font-mono text-slate-600">raheman / admin123</p>
                         </div>
                         <div className="bg-slate-50 p-2 px-3 rounded-lg flex-1 text-center">
                             <p className="text-[10px] uppercase font-bold text-slate-400">Staff</p>

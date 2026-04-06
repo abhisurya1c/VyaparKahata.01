@@ -24,8 +24,11 @@ func main() {
 	config.LoadConfig()
 	database := db.InitDB()
 
+	// Ensure default admin exists on every startup
+	runSeed(database)
+
 	if *seed {
-		runSeed(database)
+		fmt.Println("Database seeded with sample data.")
 		return
 	}
 
@@ -88,15 +91,19 @@ func main() {
 }
 
 func runSeed(database *gorm.DB) {
-	// 1. Create Admin (The only login remaining)
+	// Ensure raheman as admin with password admin123
 	hashedAdmin, _ := bcrypt.GenerateFromPassword([]byte("admin123"), bcrypt.DefaultCost)
 	admin := models.User{
-		Username: "admin",
+		Username: "raheman",
 		Password: string(hashedAdmin),
 		Role:     models.RoleAdmin,
 	}
-	database.Where("username = ?", "admin").FirstOrCreate(&admin)
 
-	fmt.Println("Seed data ensured: Admin account ready.")
-	log.Println("Admin login: admin / admin123")
+	// Update user if exists, otherwise create
+	database.Where("username = ?", "raheman").Assign(models.User{
+		Password: string(hashedAdmin),
+		Role:     models.RoleAdmin,
+	}).FirstOrCreate(&admin)
+
+	fmt.Println("Admin password ensured: raheman / admin123")
 }

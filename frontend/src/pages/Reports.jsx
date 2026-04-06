@@ -59,6 +59,21 @@ export default function Reports() {
         enabled: dateRange !== 'custom' || (!!customStart && !!customEnd)
     });
 
+    const handleExportCSV = async () => {
+        try {
+            const response = await api.get('/reports/export', { responseType: 'blob' });
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `sales_report_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        } catch (err) {
+            console.error('Export error:', err);
+        }
+    };
+
     const chartData = data?.product_sold ? Object.entries(data.product_sold).map(([name, quantity]) => ({
         name,
         quantity,
@@ -93,19 +108,26 @@ export default function Reports() {
                         <div className="flex items-center gap-2 animate-in slide-in-from-right-2 duration-300">
                             <input
                                 type="date"
-                                className="input py-2 text-sm"
+                                className="input pl-4 py-2 text-sm"
                                 value={customStart}
                                 onChange={(e) => setCustomStart(e.target.value)}
                             />
                             <span className="text-slate-400">to</span>
                             <input
                                 type="date"
-                                className="input py-2 text-sm"
+                                className="input pl-4 py-2 text-sm"
                                 value={customEnd}
                                 onChange={(e) => setCustomEnd(e.target.value)}
                             />
                         </div>
                     )}
+                    <button
+                        onClick={handleExportCSV}
+                        className="btn btn-secondary gap-2"
+                    >
+                        <Download size={18} />
+                        <span>Export CSV</span>
+                    </button>
                 </div>
             </header>
 

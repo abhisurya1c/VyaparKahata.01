@@ -57,7 +57,18 @@ export default function Products() {
     });
 
     const handleExport = async () => {
-        window.open(`${import.meta.env.VITE_API_URL || 'http://localhost:8080/api'}/reports/export`, '_blank');
+        try {
+            const response = await api.get('/reports/export', { responseType: 'blob' });
+            const url = window.URL.createObjectURL(new Blob([response.data]));
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'inventory_report.csv');
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+        } catch (err) {
+            toast.error('Failed to export CSV');
+        }
     };
 
     return (
@@ -86,11 +97,13 @@ export default function Products() {
 
             {/* Filters */}
             <div className="card p-4 flex flex-col md:flex-row gap-4">
-                <div className="flex-1 relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                <div className="flex-1 relative group">
+                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <Search className="text-slate-400 group-focus-within:text-primary-500 transition-colors" size={20} />
+                    </div>
                     <input
                         type="text"
-                        className="input pl-10"
+                        className="input pl-12"
                         placeholder="Search by name or SKU..."
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
@@ -98,7 +111,7 @@ export default function Products() {
                 </div>
                 <div className="flex gap-4">
                     <select
-                        className="input w-40"
+                        className="input pl-4 w-40"
                         value={stockStatus}
                         onChange={(e) => setStockStatus(e.target.value)}
                     >

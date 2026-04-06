@@ -108,7 +108,7 @@ export default function Sales() {
                         <div>
                             <label className="block text-sm font-semibold text-slate-700 mb-2">Select Product</label>
                             <select
-                                className="input"
+                                className="input pl-4"
                                 value={selectedProductId}
                                 onChange={(e) => setSelectedProductId(e.target.value)}
                                 required
@@ -128,7 +128,7 @@ export default function Sales() {
                                 <input
                                     type="number"
                                     min="1"
-                                    className="input"
+                                    className="input pl-4"
                                     value={quantity}
                                     onChange={(e) => setQuantity(e.target.value)}
                                     required
