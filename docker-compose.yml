@@ -33,6 +33,8 @@ services:
     container_name: vyaparkhata_frontend
     ports:
       - "80:80"
+    environment:
+      - BACKEND_URL=http://backend:8080/api/
     depends_on:
       - backend
 
